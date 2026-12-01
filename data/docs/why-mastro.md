@@ -9,7 +9,7 @@ Most JavaScript frameworks were designed to solve problems that no longer exist.
 - Node.js supports [TypeScript type stripping](https://nodejs.org/api/typescript.html#type-stripping) and [file watching](https://nodejs.org/api/cli.html#watch) out of the box.
 - With ES modules in all browsers, bundling [shouldn't be the default anymore](/guide/bundling-assets/).
 
-Instead of starting with a client-side framework like React, and being forced to add more complex tooling with every release, Mastro was designed from the ground up server-first. Its core design principle is that **[everything is a route](/blog/2026-01-29-everything-is-a-route-one-interface-for-servers-static-sites-and-assets/)**.
+Instead of starting with a client-side framework, and adding more complex tooling with every release (e.g. hydration or server components), Mastro was designed from the ground up server-first. Its core design principle is that **[everything is a route](/blog/2026-01-29-everything-is-a-route-one-interface-for-servers-static-sites-and-assets/)**.
 
 
 #### Mastro is for people who…

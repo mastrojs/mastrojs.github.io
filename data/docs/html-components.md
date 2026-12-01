@@ -123,7 +123,9 @@ export const GET = (req: Request) => {
 }
 ```
 
-We use our own `mapIterable` function, because while standard [Iterator helpers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) are specced and implemented, [async iterator helpers](https://github.com/tc39/proposal-async-iterator-helpers) are still a work in progress. See this [working example](https://github.com/mastrojs/mastro/tree/main/examples/postgresql)
+We use Mastro's `mapIterable` function, because while standard [Iterator helpers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) are specced and implemented, [async iterator helpers](https://github.com/tc39/proposal-async-iterator-helpers) are still a work in progress. See this [working example](https://github.com/mastrojs/mastro/tree/main/examples/postgresql)
+
+To stream HTML out-of-order, see [Declarative Partial Updates](https://developer.chrome.com/docs/web-platform/declarative-partial-updates).
 
 To stream JSON, see [HTTP Streaming in the guide](/guide/caching-service-workers-streaming/#http-streaming).
 

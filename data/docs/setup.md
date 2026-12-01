@@ -179,7 +179,7 @@ export const Layout = (props: Props) =>
             let unloading = false;
             addEventListener("beforeunload", () => { unloading = true });
             fetch("/watch-change").catch(() => {
-              // give the dev server 100ms to restart:
+              // give the dev server 150ms to restart:
               if (!unloading) setTimeout(() => location.reload(), 150);
             });
           </script>

@@ -26,7 +26,7 @@ It’s such a great interface that Mastro decided to go all-in on it, and use it
 
 [Server-side rendering](/guide/client-side-vs-server-side-javascript-static-vs-ondemand-spa-vs-mpa/#static-site-generation-vs-running-a-server) is the obvious part. After all, that’s the use-case that popularized the Request/Response-API (e.g. when writing Cloudflare Workers). In Mastro, this looks as follows:
 
-```ts
+```ts title=routes/index.server.ts
 import { html, htmlToResponse } from "@mastrojs/mastro";
 import { Layout } from "../components/Layout.ts";
 

@@ -27,7 +27,7 @@ export const GET = () =>
 
 A `<button>` placed inside a `<form>` element will submit the form when clicked (to override that default, you'd have to write `<button type="button">`.
 
-When you enter `hello world` in the text input and submit the form, the browser will make a `GET` request to `https://www.google.com/search?q=hello+world` and navigate there. The part of the URL after the `?` contains the _query parameters_ (see image above). In our case, we have only one parameter, named `q`, with a value of `hello world` (note that certain characters like spaces need to be encoded in the URL).
+When you enter `hello world` in the text input and submit the form, the browser will make a `GET` request to `https://www.google.com/search?q=hello+world` and navigate there. The part of the URL after the `?` contains the _query parameters_ (see [Anatomy of a URL](/guide/urls-http/#anatomy-of-a-url)). In our case, we have only one parameter, named `q`, with a value of `hello world` (note that certain characters like spaces need to be encoded in the URL).
 
 ### POSTing the form
 

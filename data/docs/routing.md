@@ -159,65 +159,69 @@ If you're on a serverless platform (e.g. Cloudflare Worker, or in a Service Work
 
 ### Organizing programmatic handlers
 
-If you have more than a few routes, it makes sense to place their handler functions in dedicated files. However, unlike with the file-based router, they don't need to be in the `routes` folder. Since they're normal JavaScript modules, you can name both the files and the functions whatever you want. However, it's customary to create a `handlers` folder and follow one of the two naming conventions demonstrated in the following example.
+If you have more than a few routes, it makes sense to place their handler functions in dedicated files. However, unlike with the file-based router, they don't need to be in the `routes` folder. Since they're normal JavaScript modules, you can name both the files and the functions whatever you want. However, it's customary to create a `handlers` folder and follow one of the following two naming conventions:
 
-1.  Export a function called `handler` and pass the whole module to the route:
+1.  If you want to export separate functions for different HTTP verbs like `GET` or `POST`, it's recommended to name the functions like the HTTP verbs:
 
-    ```ts title=handlers/About.ts ins={4}
+    ```ts title=handlers/Home.ts
     import { html, htmlToResponse } from "@mastrojs/mastro";
     import { Layout } from "../components/Layout.ts";
 
-    export const handler = (req: Request) =>
-      htmlToResponse(Layout({ children: html`<p>Welcome home</p>` }));
+    export const GET = (req: Request) =>
+      htmlToResponse(Layout(html`<p>Welcome home</p>`));
+    ```
+
+    ```ts title=handlers/Blog.ts
+    import { html, htmlToResponse } from "@mastrojs/mastro";
+    import { Layout } from "../components/Layout.ts";
+
+    export const GET = (req: Request, params: { slug: string }) =>
+      htmlToResponse(Layout(html`<p>Welcome to ${params.slug}</p>`));
+    ```
+
+    ```ts title=server.ts
+    import { Mastro } from "@mastrojs/mastro";
+
+    import * as Home from './handlers/Home.ts';
+    import * as Blog from './handlers/Blog.ts';
+
+    export const app = new Mastro()
+      .get("/", Home.GET)
+      .get("/blog/:slug/", (req, ctx) => Blog.GET(req, ctx.params))
+    ```
+
+    This style also allows you to pass `ctx.params` and `ctx.locals` along with type-safety.
+
+2.  Another naming convention, that's common for static site generation, is to export a function called `handler` and pass the whole module to the route:
+
+    ```ts title=handlers/Blog.ts
+    import { html, htmlToResponse, type Handler } from "@mastrojs/mastro";
+    import { Layout } from "../components/Layout.ts";
+
+    export const handler: Handler = (req, { params }) =>
+      htmlToResponse(Layout(html`<p>Welcome to ${params.slug}</p>`));
+
+    export const getStaticPaths = async () => ["/blog/foo/", "/blog/bar/"];
     ```
 
     ```ts title=server.ts ins={6}
     import { Mastro } from "@mastrojs/mastro";
 
-    import * as About from './handlers/About.ts';
+    import * as Blog from './handlers/Blog.ts';
 
     export const app = new Mastro()
-      .get("/about/", About)
+      .get("/blog/:slug/", Blog)
     ```
 
-2.  If you want to export separate functions for different HTTP verbs like `GET` or `POST`, name the functions like that, and pass them to the router:
+    Note that written like this, `params` has just the TypeScript type `Record<string, string | undefined>` though.
 
-    ```ts title=handlers/Home.ts ins={4}
-    import { html, htmlToResponse } from "@mastrojs/mastro";
-    import { Layout } from "../components/Layout.ts";
 
-    export const GET = (req: Request) =>
-      htmlToResponse(Layout({ children: html`<p>Welcome home</p>` }));
-    ```
-
-    ```ts title=server.ts ins={8}
-    import { Mastro } from "@mastrojs/mastro";
-
-    import * as About from './handlers/About.ts';
-    import * as Home from './handlers/Home.ts';
-
-    export const app = new Mastro()
-      .get("/about/", About)
-      .get("/", Home.GET)
-    ```
-
-### More programmatic options
-
-Using a module exporting a `handler` function, you can also export [`getStaticPaths`](/guide/static-blog-from-markdown-files/#generating-pages-with-route-parameters) and/or [`pregenerate`](/guide/bundling-assets/#build-step) variables. Those will be picked up by the router if you pass the whole module:
+However, the above style allows you to export [`getStaticPaths`](/guide/static-blog-from-markdown-files/#generating-pages-with-route-parameters) and/or [`pregenerate`](/guide/bundling-assets/#build-step) variables directly from the module, which is equivalent to passing an object manually:
 
 ```ts
-import * as News from './handlers/News.ts';
-
-export const app = new Mastro()
-  .get("/news/:slug/", News)
-```
-
-The above is equivalent to passing a config object manually:
-
-```ts
-  .get("/news/:slug/", {
+  .get("/blog/:slug/", {
     handler: (req) => new Response(`Hello ${req.url}`),
-    getStaticPaths: async () => (["/news/foo/", "/news/bar/"]),
+    getStaticPaths: async () => (["/blog/foo/", "/blog/bar/"]),
     pregenerate: true,
   })
 ```

@@ -4,7 +4,7 @@ metaTitle: Reactive Mastro – GUI library for MPAs
 description: A tiny reactive GUI library for your existing MPA.
 ---
 
-A tiny (2.8kB min.gz) reactive GUI library for your existing MPA. Reactive Mastro sits somewhere in between React/Vue/Solid/Svelte one one end, and Alpine/HTMX/Stimulus on the other end – while being smaller and simpler than all of them.
+A tiny (3.4kB min.gz) reactive GUI library for your existing MPA. Reactive Mastro sits somewhere in between React/Vue/Solid/Svelte one one end, and Alpine/HTMX/Stimulus on the other end – while being smaller and simpler than all of them.
 
 Reactive Mastro was conceived as the client-side part of [Mastro](/), but you can just as well use it with any other static site or server that renders HTML (such as Rails, Django, PHP, etc).
 
