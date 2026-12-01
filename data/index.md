@@ -9,8 +9,7 @@ layout: hero
 
 Mastro is a **server framework** and **static site generator** for people who care about their users and web standards. It's simple, pragmatic, and implemented in just **~900 lines of TypeScript**.
 
-Use JavaScript/TypeScript’s mature tooling to build fast [server-rendered websites](/guide/client-side-vs-server-side-javascript-static-vs-ondemand-spa-vs-mpa/) with HTML and CSS. Share server and [client code](#interactive-user-interfaces) explicitly.
-Instead of drowning in layers of abstractions, work directly with the browser and Node.js, Bun, or Workers.
+Use JavaScript/TypeScript’s mature tooling to build fast [server-rendered](/guide/client-side-vs-server-side-javascript-static-vs-ondemand-spa-vs-mpa/) websites with HTML and CSS. Add [interactive JS islands](#interactive-user-interfaces) when needed. No magic. As close to the platform as it gets.
 
 <a class="button" data-goatcounter-click="home.start" href="/docs/getting-started/">Get started</a>
 <a class="button -secondary" href="/docs/">Docs</a>

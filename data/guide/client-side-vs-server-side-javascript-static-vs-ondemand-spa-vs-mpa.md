@@ -2,13 +2,13 @@
 title: "Where and when does your JavaScript run?"
 ---
 
-JavaScript started out in the browser as a way to add a bit of interactivity to pages. But nowadays, you can also run JavaScript on the server to generate HTML. Related to that, there are three distinct concepts that are often muddled together:
+JavaScript started out in the browser as a way to add a bit of interactivity to pages. However, Node.js allows you to run JavaScript also on your server or laptop, and generate HTML there, which is often more efficient. There are three distinct but closely related concepts, that are often muddled together:
 
 1. [Client-side vs server-side JavaScript](#client-side-vs-server-side-javascript)
 2. [Static site generation (SSG) vs running a server](#static-site-generation-vs-running-a-server)
 3. [SPA (Single-Page App) vs MPA (Multi-Page App)](#spa-vs-mpa)
 
-We'll look at each of those concepts in turn. The last two are orthogonal and are summarized in this table:
+We'll look at each of those in turn. Concepts 2. and 3. are orthogonal, and are summarized in this table:
 
 <table>
 <thead>
@@ -41,7 +41,7 @@ The basic functionality of a page should be usable even without JavaScript. Beca
 
 That's why client-side JavaScript is best used sparingly. Although unfortunately, some websites download millions of lines of JavaScript every time you open them. Client-side JavaScript frameworks like React run the program to generate the HTML right in the browser – every time you open the page!
 
-This may make sense for an app like Google Docs, Figma, or Visual Studio Code. Or perhaps even for an interactive dashboard, used only by a small number of internal people that you know will be on fast machines on a fast network, or that will load the page once and then keep it open for hours. But for [most websites](https://calendar.perfplanet.com/2025/the-curious-case-of-the-shallow-session-spas/), it just makes everything slow for little reason – especially on mobile phones, with their [limited computing power and slow networks](https://infrequently.org/series/performance-inequality/). Just because you have an iPhone with a fast CPU, doesn't mean your users do.
+This may make sense for an app like Google Docs, Figma, or Visual Studio Code. Or perhaps even for an interactive dashboard, used only by a small number of internal people that you know will be on fast machines on a fast network, or that will load the page once and then keep it open for hours. But for [most websites](https://calendar.perfplanet.com/2025/the-curious-case-of-the-shallow-session-spas/), it just makes everything slow for little reason – especially on mobile phones, with their [limited computing power and slow networks](https://infrequently.org/series/performance-inequality/). Just because your website is fast on your iPhone doesn't mean it's tolerable on an average Android phone:
 
 <figure style="max-width: initial;">
 <div style="display: flex; gap: 1em; font-size: 0.6em; flex-wrap: wrap; margin-bottom: 1rem;">
@@ -82,11 +82,11 @@ We'll again look at the [various ways to run Mastro later](/guide/cli-install/#d
 
 ## SPA vs MPA
 
-As discussed [above](#client-side-vs-server-side-javascript), instead of generating HTML on the server, client-side JavaScript frameworks do it in the user's browser. A lot of them even take that approach so far, that when a user clicks a link, the website takes control of loading the next page away from the browser, and reimplements the functionality in client-side JavaScript. (In that case you won't see a request of type `document` in your browser's network dev tools.) This approach is called a Single-Page App (SPA), and just recently [peaked in popularity](https://nolanlawson.com/2022/05/21/the-balance-has-shifted-away-from-spas/).
+As discussed [above](#client-side-vs-server-side-javascript), instead of generating HTML on the server, client-side JavaScript frameworks do it in the user's browser. A lot of them even take that approach so far, that when a user clicks a link, the website takes control of loading the next page away from the browser, and reimplements the functionality in client-side JavaScript. (In that case, you won't see a request of type `document` in your browser's network dev tools.) This approach is called a Single-Page App (SPA), and just recently [peaked in popularity](https://nolanlawson.com/2022/05/21/the-balance-has-shifted-away-from-spas/).
 
-The theory behind SPAs was that the client-side JavaScript can do a better job at page navigation than the browser. But browsers have improved a lot since the 2000s, when they would still show a white screen in-between pages. SPAs may still be the right approach for highly interactive apps like Figma. But nowadays, for almost all websites, an SPA architecture makes things slow and complex for no reason. All that JavaScript that's reimplementing browser functionality, _and_ all the code and templates to render the next page, needs to be downloaded and executed – perhaps on an underpowered Android phone on 3G. And if navigating to a new page needs to load data from the server, it's making a network roundtrip anyway.
+The initial theory behind SPAs was that custom client-side JavaScript can do a better job at page navigation than the browser. But browsers have improved a lot since the 2000s, when they would still show a white screen flashing in-between page navigations. SPAs may still be the right approach for highly interactive apps like Figma. But nowadays, for almost all websites, an SPA architecture makes things slow and complex for no reason. All that JavaScript that's reimplementing browser functionality, _and_ all the code and templates to render the next page, need to be downloaded and executed – perhaps on an underpowered Android phone over a slow 3G network. And if navigating to a new page requires loading new data from the server, the SPA needs to do a network roundtrip anyway!
 
-SPA proponents will argue that all this upfront work is worth it, if users then visit lots of pages. But on average, after the first page load, users [only visit one more page anyway!](https://infrequently.org/2025/11/performance-inequality-gap-2026/#are-spas-working%3F)
+SPA proponents will argue that all this upfront work is worth it, if users then visit lots of pages. But on average, after the first page load, users [only visit one more page anyway](https://infrequently.org/2025/11/performance-inequality-gap-2026/#are-spas-working%3F).
 
 One of the last remaining reasons to choose an SPA is if you need to keep cursor state in text inputs across page navigations (or positions of scrollable elements on the page). Or if you need to keep audio or video playing across page navigations – but even that [can be faked with an MPA](https://frontendmasters.com/blog/view-transitions-playing-video/).
 

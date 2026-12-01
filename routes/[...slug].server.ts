@@ -147,11 +147,11 @@ const sidebar = [{
       { label: "Publish your website to GitHub Pages", slug: "/guide/publish-website/" },
       { label: "Style with CSS", slug: "/guide/css/" },
       { label: "Introducing JavaScript", slug: "/guide/javascript/" },
+      { label: "Where and when does your JavaScript run?", slug: "/guide/client-side-vs-server-side-javascript-static-vs-ondemand-spa-vs-mpa/" },
     ],
   }, {
     label: "Static site generation",
     contents: [
-      { label: "Where and when does your JavaScript run?", slug: "/guide/client-side-vs-server-side-javascript-static-vs-ondemand-spa-vs-mpa/" },
       { label: "Server-side components and routing", slug: "/guide/server-side-components-and-routing/" },
       { label: "A static blog from markdown files", slug: "/guide/static-blog-from-markdown-files/" },
       { label: "Interactivity with JavaScript in the browser", slug: "/guide/interactivity-with-javascript-in-the-browser/" },
