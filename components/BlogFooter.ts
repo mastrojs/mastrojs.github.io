@@ -10,7 +10,7 @@ export const BlogFooter = (props?: Props) =>
       <h2>Mastro 👨‍🍳</h2>
       <p>
         No dependencies. No build step.<br>
-        Just a simple web framework.
+        Just HTML, CSS and JavaScript.
       </p>
       <p>
         ${props?.pathname === "/"
