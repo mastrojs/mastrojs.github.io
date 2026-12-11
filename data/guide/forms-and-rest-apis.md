@@ -165,7 +165,6 @@ The folder structure looks as follows:
 Let's look at one API route; the one that adds a new todo item:
 
 ```ts title=routes/todo/index.server.ts
-import { jsonResponse } from "@mastrojs/mastro";
 import * as db from "../../models/todo.ts";
 
 export const POST = async (req: Request) => {
@@ -174,16 +173,16 @@ export const POST = async (req: Request) => {
     // for more complex data, you'd want to define a schema and validate
     // incoming data with a schema library. See for example
     // https://standardschema.dev#what-schema-libraries-implement-the-spec
-    return jsonResponse({ error: "Todo must have an id and a title" }, 400);
+    return Response.json({ error: "Todo must have an id and a title" }, { status: 400 });
   } else {
     const todo = { done, id, title };
     await db.addTodo(todo);
-    return jsonResponse(todo);
+    return Response.json(todo);
   }
 };
 ```
 
-Note how similar this is to the `POST` handler we had for the [form above](#posting-the-form). Instead of `req.formData()`, we use `req.json()`. And instead of `htmlToResponse`, we use `jsonResponse`. That's all, there is no magic.
+Note how similar this is to the `POST` handler we had for the [form above](#posting-the-form). Instead of `req.formData()`, we use `req.json()`. And instead of `htmlToResponse`, we use [`Response.json`](https://developer.mozilla.org/en-US/docs/Web/API/Response/json). That's all, there is no magic.
 
 ### About REST APIs
 

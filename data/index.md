@@ -223,12 +223,10 @@ export const POST = async (req: Request) => {
 ```
 
 ```ts title=routes/api.server.ts
-import { jsonResponse } from "@mastrojs/mastro";
-
 export const POST = async (req: Request) => {
   const data = await req.json();
   const comment = await db.comments.insert(data);
-  return jsonResponse(comment);
+  return Response.json(comment);
 };
 ```
 
